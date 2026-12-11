@@ -1,0 +1,96 @@
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <div class="brand" style="color:#fff">🏔️ SahyogSetu</div>
+      <p style="margin-top:10px;color:#fff;font-weight:700">Zero Commission. Maximum Dignity.</p>
+      <p>Empowering Labour Cooperatives across Bharat since 2024.</p>
+    </div>
+    <div>
+      <h4>Platform</h4>
+      <a href="how-it-works.html">How It Works</a>
+      <a href="services.html">Browse Services</a>
+      <a href="cooperatives.html">Cooperative Portal</a>
+      <a href="pricing.html">Pricing</a>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <a href="#">Help Center</a>
+      <a href="#">Contact Us</a>
+      <a href="#">Report Issue</a>
+      <a href="#">Grievance Cell</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Cookie Policy</a>
+      <a href="#">Accessibility</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2024 SahyogSetu. Registered under Ministry of Labour and Employment, Govt. of India.</span>
+    <span>Made with ❤️ for Bharat's workforce</span>
+  </div>
+</footer>
+
+<!-- SOS MODAL -->
+<div class="overlay" id="sosOverlay">
+  <div class="modal">
+    <div class="modal-head sos">
+      <div><h2>⚠️ Emergency SOS</h2><p>Immediate assistance</p></div>
+      <button class="modal-close" id="sosClose">✕</button>
+    </div>
+    <div class="modal-body">
+      <button class="sos-row" data-sos-type="ambulance" style="background:var(--red)"><div class="t">🚑 Call Ambulance</div><div class="d">Medical emergency — dial 108</div></button>
+      <button class="sos-row" data-sos-type="fire" style="background:var(--orange)"><div class="t">🚒 Call Fire Brigade</div><div class="d">Fire emergency — dial 101</div></button>
+      <button class="sos-row" data-sos-type="police" style="background:var(--blue)"><div class="t">🚓 Call Police</div><div class="d">Safety emergency — dial 100</div></button>
+      <button class="sos-row" data-sos-type="cooperative_help" style="background:var(--green)"><div class="t">🤝 Cooperative Helpdesk</div><div class="d">Worker dispute / safety issue</div></button>
+      <p style="font-weight:700;color:var(--muted);font-size:12px;margin:14px 0 6px">🏠 DOMESTIC EMERGENCIES</p>
+      <button class="sos-row" data-sos-type="urgent_plumber" style="background:#1a8fa8"><div class="t">🔧 Urgent Plumber (Pipe Burst)</div><div class="d">Emergency pipe burst — nearest worker dispatched</div></button>
+      <button class="sos-row" data-sos-type="urgent_electrician" style="background:#e0b400"><div class="t">⚡ Urgent Electrician (Short Circuit)</div><div class="d">Short circuit emergency — nearest worker dispatched</div></button>
+      <p style="text-align:center;color:var(--muted);font-size:12px;margin-top:10px">Your location is shared with safety partners during SOS activation.</p>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="overlay" id="authOverlay">
+  <div class="modal">
+    <div id="loginView">
+      <div class="modal-head">
+        <div><h2 data-i18n="login_title">Customer Login</h2><p data-i18n="login_sub">Access your account</p></div>
+        <button class="modal-close" id="authClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="error-msg" id="loginError"></div>
+        <form id="loginForm">
+          <div class="field"><label data-i18n="user_id">User ID</label><input type="text" id="loginUserId" placeholder="ramesh_v123" required></div>
+          <div class="field"><label data-i18n="password">Password</label><input type="password" id="loginPassword" required></div>
+          <button class="btn-primary" type="submit" data-i18n="login_btn">Login</button>
+        </form>
+        <div class="divider" data-i18n="or">or</div>
+        <button class="btn-google">🔵 <span data-i18n="continue_google">Continue with Google</span></button>
+        <p class="toggle-auth"><span data-i18n="no_account">Don't have an account?</span> <a href="#" data-open-signup data-i18n="create_one">Create one</a></p>
+      </div>
+    </div>
+
+    <div id="signupView" style="display:none">
+      <div class="modal-head">
+        <div><h2 data-i18n="signup_title">Create Account</h2><p data-i18n="signup_sub">Join SahyogSetu today</p></div>
+        <button class="modal-close" onclick="document.getElementById('authOverlay').classList.remove('open')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="error-msg" id="signupError"></div>
+        <form id="signupForm">
+          <div class="field"><label data-i18n="full_name">Full Name</label><input type="text" id="signupName" required></div>
+          <div class="field"><label data-i18n="user_id">User ID</label><input type="text" id="signupUserId" required></div>
+          <div class="field"><label data-i18n="email">Email (optional)</label><input type="email" id="signupEmail"></div>
+          <div class="field"><label data-i18n="phone">Phone (optional)</label><input type="tel" id="signupPhone"></div>
+          <div class="field"><label data-i18n="password">Password</label><input type="password" id="signupPassword" minlength="6" required></div>
+          <button class="btn-primary" type="submit" data-i18n="signup_btn">Sign Up</button>
+        </form>
+        <p class="toggle-auth"><span data-i18n="have_account">Already have an account?</span> <a href="#" data-open-login data-i18n="login_here">Login</a></p>
+      </div>
+    </div>
+  </div>
+</div>

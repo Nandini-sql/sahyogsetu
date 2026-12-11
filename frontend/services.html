@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services - SahyogSetu</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="navSlot"></div>
+
+<header class="hero" style="padding:40px 20px">
+  <h1 style="font-size:34px">Browse Services</h1>
+  <p>Tap a service to see verified, cooperative-registered workers near you with live pricing.</p>
+</header>
+
+<section class="section" style="padding-top:20px">
+  <div class="container">
+    <div class="services-grid" id="serviceFilterIcons" style="margin-bottom:40px"></div>
+    <h2 id="resultsHeading" style="text-align:left;font-size:22px;margin-bottom:18px">All Workers</h2>
+    <div class="card-grid" id="workerResults">
+      <p style="color:var(--muted)">Loading workers…</p>
+    </div>
+  </div>
+</section>
+
+<div id="footerSlot"></div>
+<script src="js/main.js"></script>
+<script>
+async function initPage() {
+  const params = new URLSearchParams(window.location.search);
+  const preselect = params.get('service');
+  const iconMap = { Electrician:'⚡', Plumber:'🔧', Carpenter:'🪚', Painter:'🖌️', Cleaner:'🧹', Parlour:'💇', Massager:'💆' };
+  const colorMap = { Electrician:'#ffd45e', Plumber:'#4fb8ff', Carpenter:'#4fd88a', Painter:'#ff6f91', Cleaner:'#b18cff', Parlour:'#ff7ea6', Massager:'#3fd6a0' };
+
+  let services = [];
+  try {
+    const data = await api('/services');
+    services = data.services;
+  } catch (e) {
+    document.getElementById('workerResults').innerHTML = `<p style="color:var(--red)">Could not reach backend at ${API_BASE}. Make sure the server is running (see README).</p>`;
+    return;
+  }
+
+  const iconsWrap = document.getElementById('serviceFilterIcons');
+  iconsWrap.innerHTML = services.map(s => `
+    <div class="service-item" data-svc-id="${s.id}" data-svc-name="${s.name}">
+      <div class="service-circle" style="border-color:${colorMap[s.name] || '#ccc'}">${iconMap[s.name] || '🛠️'}</div>
+      <span>${s.name}</span>
+    </div>`).join('');
+
+  async function loadWorkersFor(service) {
+    document.getElementById('resultsHeading').textContent = `${service.name} — ₹${service.base_price_min}–₹${service.base_price_max} ${service.unit}`;
+    const lat = localStorage.getItem('ss_lat');
+    const lng = localStorage.getItem('ss_lng');
+    const q = lat && lng ? `?lat=${lat}&lng=${lng}` : '';
+    const data = await api(`/services/${service.id}/workers${q}`);
+    const grid = document.getElementById('workerResults');
+    if (!data.workers.length) {
+      grid.innerHTML = `<p style="color:var(--muted)">No workers registered for this service yet.</p>`;
+      return;
+    }
+    grid.innerHTML = data.workers.map(w => `
+      <div class="card">
+        <h3>${w.full_name} ${w.is_verified ? '✅' : ''}</h3>
+        <p>${w.cooperative_name || 'Independent'} · ${w.city}</p>
+        <p>⭐ ${w.rating} · ${w.years_experience} yrs experience${w.distance_km != null ? ' · ' + w.distance_km + ' km away' : ''}</p>
+        <br><button class="btn-primary" style="width:auto;padding:9px 18px" onclick="bookWorker(${w.id}, ${service.id}, '${w.full_name.replace(/'/g,"")}')">Book Now</button>
+      </div>`).join('');
+  }
+
+  iconsWrap.querySelectorAll('.service-item').forEach(el => {
+    el.addEventListener('click', () => {
+      const svc = services.find(s => s.id == el.dataset.svcId);
+      loadWorkersFor(svc);
+    });
+  });
+
+  const initial = services.find(s => s.name === preselect) || services[0];
+  if (initial) loadWorkersFor(initial);
+}
+
+async function bookWorker(workerId, serviceId, workerName) {
+  if (!isLoggedIn()) {
+    alert('Please login to book a worker.');
+    document.getElementById('authOverlay').classList.add('open');
+    return;
+  }
+  const address = prompt(`Enter the address for ${workerName}'s visit:`);
+  if (!address) return;
+  try {
+    const lat = localStorage.getItem('ss_lat');
+    const lng = localStorage.getItem('ss_lng');
+    await api('/bookings', {
+      method: 'POST', auth: true,
+      body: { worker_id: workerId, service_id: serviceId, address, latitude: lat ? +lat : null, longitude: lng ? +lng : null }
+    });
+    alert('Booking confirmed! The worker will contact you shortly.');
+  } catch (e) {
+    alert('Booking failed: ' + e.message);
+  }
+}
+</script>
+</body>
+</html>

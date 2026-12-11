@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cooperatives - SahyogSetu</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="navSlot"></div>
+
+<header class="hero" style="padding:40px 20px">
+  <h1 style="font-size:34px">Registered Cooperatives</h1>
+  <p>Every worker on SahyogSetu belongs to a verified labour cooperative. Explore them on the map or as a list.</p>
+</header>
+
+<section class="section" style="padding-top:20px">
+  <div class="container" style="display:grid;grid-template-columns:1.1fr 1fr;gap:30px">
+    <div>
+      <div id="map"></div>
+      <p id="mapNotice" style="font-size:12px;color:var(--muted);margin-top:8px"></p>
+    </div>
+    <div id="coopList">
+      <p style="color:var(--muted)">Loading cooperatives…</p>
+    </div>
+  </div>
+</section>
+
+<div id="footerSlot"></div>
+<script src="js/main.js"></script>
+<script>
+let mapCoops = [];
+
+async function initPage() {
+  let coops = [];
+  try {
+    const data = await api('/cooperatives');
+    coops = data.cooperatives;
+    mapCoops = coops;
+  } catch (e) {
+    document.getElementById('coopList').innerHTML = `<p style="color:var(--red)">Could not reach backend at ${API_BASE}. Make sure the server is running.</p>`;
+    return;
+  }
+
+  document.getElementById('coopList').innerHTML = coops.map(c => `
+    <div class="coop-card">
+      <div class="coop-icon">${c.name.charAt(0)}</div>
+      <div>
+        <h3>${c.name}</h3>
+        <p class="meta">${c.city}, ${c.state} · ${c.member_count} members</p>
+        <p class="meta">${c.description || ''}</p>
+        <p class="meta">📞 ${c.contact_phone || 'N/A'} · Reg. No: ${c.registration_no || 'N/A'}</p>
+      </div>
+    </div>`).join('');
+
+  loadGoogleMap();
+}
+
+async function loadGoogleMap() {
+  try {
+    const cfg = await (await fetch(`${API_BASE}/config`)).json();
+    if (!cfg.googleMapsApiKey) {
+      document.getElementById('map').innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:13px;text-align:center;padding:20px">Google Maps key not configured.<br>Add GOOGLE_MAPS_API_KEY in backend/.env to enable the live map.</div>';
+      document.getElementById('mapNotice').textContent = 'Map will activate once a Google Maps API key is added to the backend .env file.';
+      return;
+    }
+    const script = document.createElement('script');
+    script.src = `https://maps.googleapis.com/maps/api/js?key=${cfg.googleMapsApiKey}&callback=renderGoogleMap`;
+    script.async = true;
+    document.head.appendChild(script);
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+function renderGoogleMap() {
+  const center = mapCoops[0] ? { lat: mapCoops[0].latitude, lng: mapCoops[0].longitude } : { lat: 26.2183, lng: 78.1828 };
+  const map = new google.maps.Map(document.getElementById('map'), { zoom: 7, center });
+  mapCoops.forEach(c => {
+    if (!c.latitude || !c.longitude) return;
+    const marker = new google.maps.Marker({ position: { lat: c.latitude, lng: c.longitude }, map, title: c.name });
+    const info = new google.maps.InfoWindow({ content: `<strong>${c.name}</strong><br>${c.city}, ${c.state}<br>${c.member_count} members` });
+    marker.addListener('click', () => info.open(map, marker));
+  });
+}
+</script>
+</body>
+</html>

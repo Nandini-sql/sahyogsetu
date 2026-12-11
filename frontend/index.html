@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SahyogSetu - Zero Commission Worker Marketplace</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-left">
+    <a href="index.html" class="brand">🏔️ SahyogSetu</a>
+    <button class="location-pill" id="locationPill">📍 Gole ka Mandir, Gwalior</button>
+  </div>
+  <div class="nav-links">
+    <a href="services.html" data-i18n="nav_services">Services</a>
+    <a href="cooperatives.html" data-i18n="nav_cooperatives">Cooperatives</a>
+    <a href="how-it-works.html" data-i18n="nav_how">How It Works</a>
+    <a href="pricing.html" data-i18n="nav_pricing">Pricing</a>
+  </div>
+  <div class="nav-right">
+    <button class="btn-sos" id="sosBtn">🛡️ <span data-i18n="sos_button">EMERGENCY SOS</span></button>
+    <div class="lang-switch">
+      <button class="lang-btn" id="langBtn">🌐 English ▾</button>
+      <div class="lang-dropdown" id="langDropdown">
+        <div data-lang="en">🇬🇧 English</div>
+        <div data-lang="hi">🇮🇳 हिंदी</div>
+        <div data-lang="mr">🟠 मराठी</div>
+      </div>
+    </div>
+    <button class="avatar-btn" id="avatarBtn">👤</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <span class="badge"><span class="dot"></span> <span data-i18n="hero_badge">ZERO COMMISSION MARKETPLACE</span></span>
+  <h1>
+    <span class="grad" data-i18n="hero_title_1">Empowering Workers,</span><br>
+    <span data-i18n="hero_title_2">Serving Communities.</span>
+  </h1>
+  <p data-i18n="hero_sub">Book verified electricians, plumbers, and helpers directly from local cooperatives. Zero commission. 100% fair wages.</p>
+
+  <div class="search-bar">
+    <input type="text" id="searchInput" data-i18n-placeholder="search_placeholder" placeholder="Where do you need help today?">
+    <button data-i18n="search_btn" onclick="window.location.href='services.html'">Search</button>
+  </div>
+
+  <p class="eyebrow" data-i18n="hero_eyebrow">BROWSE OUR SERVICES — TAP TO FIND WORKERS NEAR YOU</p>
+
+  <div class="services-grid" id="serviceIcons">
+    <a class="service-item" href="services.html?service=Electrician"><div class="service-circle" style="border-color:#ffd45e">⚡</div><span>Electrician</span></a>
+    <a class="service-item" href="services.html?service=Plumber"><div class="service-circle" style="border-color:#4fb8ff">🔧</div><span>Plumber</span></a>
+    <a class="service-item" href="services.html?service=Carpenter"><div class="service-circle" style="border-color:#4fd88a">🪚</div><span>Carpenter</span></a>
+    <a class="service-item" href="services.html?service=Painter"><div class="service-circle" style="border-color:#ff6f91">🖌️</div><span>Painter</span></a>
+    <a class="service-item" href="services.html?service=Cleaner"><div class="service-circle" style="border-color:#b18cff">🧹</div><span>Cleaner</span></a>
+    <a class="service-item" href="services.html?service=Parlour"><div class="service-circle" style="border-color:#ff7ea6">💇</div><span>Parlour</span></a>
+    <a class="service-item" href="services.html?service=Massager"><div class="service-circle" style="border-color:#3fd6a0">💆</div><span>Massager</span></a>
+  </div>
+</header>
+
+<!-- QUICK LINKS SECTION (like screenshot 5 footer content, surfaced up top too) -->
+<section class="section" style="padding-top:0">
+  <div class="container card-grid">
+    <div class="card">
+      <h3>🤝 Cooperatives</h3>
+      <p>Browse registered worker cooperatives near you, their member counts, and services offered.</p>
+      <br><a href="cooperatives.html" class="btn-primary" style="display:inline-block;width:auto;padding:10px 20px">View Cooperatives</a>
+    </div>
+    <div class="card">
+      <h3>📋 How It Works</h3>
+      <p>See exactly how booking, payment, and zero-commission payouts work for both customers and workers.</p>
+      <br><a href="how-it-works.html" class="btn-primary" style="display:inline-block;width:auto;padding:10px 20px;background:var(--orange)">Learn More</a>
+    </div>
+    <div class="card">
+      <h3>💰 Pricing</h3>
+      <p>Transparent, fair pricing plans for customers and cooperatives — no hidden commission, ever.</p>
+      <br><a href="pricing.html" class="btn-primary" style="display:inline-block;width:auto;padding:10px 20px;background:var(--green)">See Pricing</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <div class="brand" style="color:#fff">🏔️ SahyogSetu</div>
+      <p style="margin-top:10px;color:#fff;font-weight:700">Zero Commission. Maximum Dignity.</p>
+      <p>Empowering Labour Cooperatives across Bharat since 2024.</p>
+    </div>
+    <div>
+      <h4>Platform</h4>
+      <a href="how-it-works.html">How It Works</a>
+      <a href="services.html">Browse Services</a>
+      <a href="cooperatives.html">Cooperative Portal</a>
+      <a href="pricing.html">Pricing</a>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <a href="#">Help Center</a>
+      <a href="#">Contact Us</a>
+      <a href="#">Report Issue</a>
+      <a href="#">Grievance Cell</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Cookie Policy</a>
+      <a href="#">Accessibility</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2024 SahyogSetu. Registered under Ministry of Labour and Employment, Govt. of India.</span>
+    <span>Made with ❤️ for Bharat's workforce</span>
+  </div>
+</footer>
+
+<!-- SOS MODAL -->
+<div class="overlay" id="sosOverlay">
+  <div class="modal">
+    <div class="modal-head sos">
+      <div><h2>⚠️ Emergency SOS</h2><p>Immediate assistance</p></div>
+      <button class="modal-close" id="sosClose">✕</button>
+    </div>
+    <div class="modal-body">
+      <button class="sos-row" data-sos-type="ambulance" style="background:var(--red)"><div class="t">🚑 Call Ambulance</div><div class="d">Medical emergency — dial 108</div></button>
+      <button class="sos-row" data-sos-type="fire" style="background:var(--orange)"><div class="t">🚒 Call Fire Brigade</div><div class="d">Fire emergency — dial 101</div></button>
+      <button class="sos-row" data-sos-type="police" style="background:var(--blue)"><div class="t">🚓 Call Police</div><div class="d">Safety emergency — dial 100</div></button>
+      <button class="sos-row" data-sos-type="cooperative_help" style="background:var(--green)"><div class="t">🤝 Cooperative Helpdesk</div><div class="d">Worker dispute / safety issue</div></button>
+      <p style="font-weight:700;color:var(--muted);font-size:12px;margin:14px 0 6px">🏠 DOMESTIC EMERGENCIES</p>
+      <button class="sos-row" data-sos-type="urgent_plumber" style="background:#1a8fa8"><div class="t">🔧 Urgent Plumber (Pipe Burst)</div><div class="d">Emergency pipe burst — nearest worker dispatched</div></button>
+      <button class="sos-row" data-sos-type="urgent_electrician" style="background:#e0b400"><div class="t">⚡ Urgent Electrician (Short Circuit)</div><div class="d">Short circuit emergency — nearest worker dispatched</div></button>
+      <p style="text-align:center;color:var(--muted);font-size:12px;margin-top:10px">Your location is shared with safety partners during SOS activation.</p>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH MODAL (Login + Signup share this overlay) -->
+<div class="overlay" id="authOverlay">
+  <div class="modal">
+    <div id="loginView">
+      <div class="modal-head">
+        <div><h2 data-i18n="login_title">Customer Login</h2><p data-i18n="login_sub">Access your account</p></div>
+        <button class="modal-close" id="authClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="error-msg" id="loginError"></div>
+        <form id="loginForm">
+          <div class="field"><label data-i18n="user_id">User ID</label><input type="text" id="loginUserId" placeholder="ramesh_v123" required></div>
+          <div class="field"><label data-i18n="password">Password</label><input type="password" id="loginPassword" required></div>
+          <button class="btn-primary" type="submit" data-i18n="login_btn">Login</button>
+        </form>
+        <div class="divider" data-i18n="or">or</div>
+        <button class="btn-google">🔵 <span data-i18n="continue_google">Continue with Google</span></button>
+        <p class="toggle-auth"><span data-i18n="no_account">Don't have an account?</span> <a href="#" data-open-signup data-i18n="create_one">Create one</a></p>
+      </div>
+    </div>
+
+    <div id="signupView" style="display:none">
+      <div class="modal-head">
+        <div><h2 data-i18n="signup_title">Create Account</h2><p data-i18n="signup_sub">Join SahyogSetu today</p></div>
+        <button class="modal-close" id="authClose2" onclick="document.getElementById('authOverlay').classList.remove('open')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="error-msg" id="signupError"></div>
+        <form id="signupForm">
+          <div class="field"><label data-i18n="full_name">Full Name</label><input type="text" id="signupName" required></div>
+          <div class="field"><label data-i18n="user_id">User ID</label><input type="text" id="signupUserId" required></div>
+          <div class="field"><label data-i18n="email">Email (optional)</label><input type="email" id="signupEmail"></div>
+          <div class="field"><label data-i18n="phone">Phone (optional)</label><input type="tel" id="signupPhone"></div>
+          <div class="field"><label data-i18n="password">Password</label><input type="password" id="signupPassword" minlength="6" required></div>
+          <button class="btn-primary" type="submit" data-i18n="signup_btn">Sign Up</button>
+        </form>
+        <p class="toggle-auth"><span data-i18n="have_account">Already have an account?</span> <a href="#" data-open-login data-i18n="login_here">Login</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
